@@ -14,14 +14,19 @@ function getInputValue(id, defaultValue = 0) {
   return Number.isNaN(value) ? defaultValue : value;
 }
 
-function calculateSpeed(speedId, firstBuffId, secondBuffId, iceId) {
+function isChecked(id) {
+  return document.getElementById(id).checked;
+}
+
+function calculateSpeed(speedId, firstBuffId, secondBuffId, iceId, fastId, chargeId) {
   const speed = getInputValue(speedId);
   const firstBuff = getInputValue(firstBuffId);
   const secondBuff = getInputValue(secondBuffId);
   const ice = getInputValue(iceId);
   const buffedSpeed = applyBuff(applyBuff(speed, firstBuff), secondBuff);
+  const finalSpeed = buffedSpeed * 0.875 ** ice;
 
-  return buffedSpeed * 0.875 ** ice;
+  return finalSpeed + (isChecked(fastId) ? 90000 : 0) + (isChecked(chargeId) ? -90000 : 0);
 }
 
 function formatSpeed(speed) {
@@ -37,8 +42,8 @@ speedForm.addEventListener('submit', (event) => {
   }
 
   const calculatedSpeeds = [
-    calculateSpeed('speed1', 'speed_buff1_1', 'speed_buff1_2', 'speed_ice1'),
-    calculateSpeed('speed2', 'speed_buff2_1', 'speed_buff2_2', 'speed_ice2'),
+    calculateSpeed('speed1', 'speed_buff1_1', 'speed_buff1_2', 'speed_ice1', 'speed_fast1', 'speed_charge1'),
+    calculateSpeed('speed2', 'speed_buff2_1', 'speed_buff2_2', 'speed_ice2', 'speed_fast2', 'speed_charge2'),
   ];
 
   if (calculatedSpeeds.some((speed) => !Number.isFinite(speed))) {

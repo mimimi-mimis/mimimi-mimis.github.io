@@ -25,6 +25,7 @@
     <div class="description">
       <p>速力チェッカーは、2人のキャラクターの速力を比較し、行動順が入れ替わるかどうかを判定するツールです。</p>
       <p>※行動順は1倍~0.64倍の補正がされた後に判定される仕様です。</p>
+      <p>※ファストがオンの時は最終計算値に+90000、チャージがオンの時は最終計算値に-90000されます。</p>
     </div>
 
     <section class="panel">
@@ -49,6 +50,14 @@
               <label for="speed_ice1">凍結:</label>
               <input type="number" id="speed_ice1" name="speed_ice1" min="0" max="5" step="1">
             </div>
+            <div class="field">
+              <label for="speed_fast1">ファスト:</label>
+              <input type="checkbox" id="speed_fast1" name="speed_fast1">
+            </div>
+            <div class="field">
+              <label for="speed_charge1">チャージ:</label>
+              <input type="checkbox" id="speed_charge1" name="speed_charge1">
+            </div>
           </div>
           <div class="player-card">
             <p class="human">2人目</p>
@@ -67,6 +76,14 @@
             <div class="field">
               <label for="speed_ice2">凍結:</label>
               <input type="number" id="speed_ice2" name="speed_ice2" min="0" max="5" step="1">
+            </div>
+            <div class="field">
+              <label for="speed_fast2">ファスト:</label>
+              <input type="checkbox" id="speed_fast2" name="speed_fast2">
+            </div>
+            <div class="field">
+              <label for="speed_charge2">チャージ:</label>
+              <input type="checkbox" id="speed_charge2" name="speed_charge2">
             </div>
           </div>
         </div>
