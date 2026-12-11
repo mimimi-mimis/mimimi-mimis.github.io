@@ -52,7 +52,7 @@ speedForm.addEventListener('submit', (event) => {
     return;
   }
 
-  const minimumSpeeds = calculatedSpeeds.map((speed) => speed * 0.64);
+  const minimumSpeeds = calculatedSpeeds.map((speed) => speed * 0.84);
   const maximumSpeeds = calculatedSpeeds;
   let comparison = 'どちらも確実には上回りません。';
 
