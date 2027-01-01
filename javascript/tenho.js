@@ -15,7 +15,7 @@ const TENHOU_TERMINALS = [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33];
 
 const YAKUMAN_LIST = [
   '国士無双', '四暗刻', '字一色', '大四喜', '小四喜', '大七星',
-  '緑一色', '紅孔雀', '大三元', '九蓮宝燈', '大車輪', '大竹林', '大数隣',
+  '緑一色', '清老頭', '紅孔雀', '大三元', '九蓮宝燈', '大車輪', '大竹林', '大数隣',
 ];
 const YAKUMAN_MAX_ATTEMPTS = Infinity; // 上限なし (中止ボタンで止める)
 
@@ -166,7 +166,7 @@ function isTenhouState(state) {
 const NONTERMINALS = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25];
 const TARGET_CODE = {
   '国士無双': 1, '大三元': 2, '四暗刻': 3, '字一色': 4, '大四喜': 5, '小四喜': 6,
-  '九蓮宝燈': 7, '緑一色': 8, '大七星': 9, '紅孔雀': 10, '大車輪': 11, '大竹林': 12, '大数隣': 13,
+  '九蓮宝燈': 7, '緑一色': 8, '清老頭': 9, '大七星': 10, '紅孔雀': 11, '大車輪': 12, '大竹林': 13, '大数隣': 14,
 };
 function targetCodeOf(target) {
   if (target === null || target === undefined) return -1;
@@ -193,16 +193,20 @@ function targetPossible(counts, groups, code) {
     case 8: // 緑一色: 対象外の牌があれば不可
       for (let t = 0; t < 34; t++) if (counts[t] > 0 && !GREEN_MASK[t]) return false;
       return true;
-    case 9: // 大七星: 字牌だけで14枚
+    case 9: // 清老頭: 端牌(1・9)以外があれば不可
+      for (let i = 0; i < NONTERMINALS.length; i++) if (counts[NONTERMINALS[i]] > 0) return false;
+      for (let i = 27; i < 34; i++) if (counts[i] > 0) return false;
+      return true;
+    case 10: // 大七星: 字牌だけで14枚
       return groups[3] === 14;
-    case 10: // 紅孔雀: 対象外の牌があれば不可
+    case 11: // 紅孔雀: 対象外の牌があれば不可
       for (let t = 0; t < 34; t++) if (counts[t] > 0 && !RED_MASK[t]) return false;
       return true;
-    case 11: // 大車輪: 筒子のみで14枚
+    case 12: // 大車輪: 筒子のみで14枚
       return groups[1] === 14;
-    case 12: // 大竹林: 索子のみで14枚
+    case 13: // 大竹林: 索子のみで14枚
       return groups[2] === 14;
-    case 13: // 大数隣: 萬子のみで14枚
+    case 14: // 大数隣: 萬子のみで14枚
       return groups[0] === 14;
     default:
       return true;
@@ -258,6 +262,11 @@ function yakumanNames(counts) {
   let greenOk = true;
   for (let t = 0; t < 34; t++) if (counts[t] > 0 && !GREEN_MASK[t]) { greenOk = false; break; }
   if (greenOk) names.push('緑一色');
+  // 清老頭 (端牌だけで14枚。順子は作れないので4刻子+1対子になる)
+  let chinroutou = true;
+  for (let i = 0; i < NONTERMINALS.length; i++) if (counts[NONTERMINALS[i]] > 0) { chinroutou = false; break; }
+  if (chinroutou) for (let i = 27; i < 34; i++) if (counts[i] > 0) { chinroutou = false; break; }
+  if (chinroutou) names.push('清老頭');
   // 紅孔雀 (索子の1,5,7,9 と 中 だけ)
   let redOk = true;
   for (let t = 0; t < 34; t++) if (counts[t] > 0 && !RED_MASK[t]) { redOk = false; break; }
