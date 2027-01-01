@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ガチャ履歴ログ | mimimi-mimisの部屋</title>
-  <link rel="stylesheet" href="css/style.css?v=20270102-1">
-  <script src="javascript/lostword_characters.js?v=20270102-1" defer></script>
-  <script src="javascript/gacha_log.js?v=20270102-1" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20270102-2">
+  <script src="javascript/lostword_characters.js?v=20270102-2" defer></script>
+  <script src="javascript/gacha_log.js?v=20270102-2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -25,7 +25,7 @@
   <div class="app-wrapper">
     <h1 class="page-title">ガチャ履歴ログ</h1>
     <div class="description">
-      <p>ロスワのガチャを回した記録を残す表です。日付・ガチャ名・回数・出た仲間を入れて「追加」するだけです。</p>
+      <p>ロスワのガチャを回した記録を残す表です。ガチャ名・回数・キャラ（名前→汎異記号）を入れて「追加」するだけです。</p>
       <p>記録はこのブラウザの中だけに保存されます（localStorage）。機種を変えると引き継げないので、ときどき下の「JSONで保存」からバックアップを取ってください。</p>
     </div>
 
@@ -33,10 +33,6 @@
       <h2 id="form-title">記録を追加</h2>
       <form id="log-form">
         <div class="log-form-grid">
-          <div class="field">
-            <label for="log-date">日付:</label>
-            <input type="date" id="log-date" name="log-date" required>
-          </div>
           <div class="field">
             <label for="log-name">ガチャ名:</label>
             <input type="text" id="log-name" name="log-name" placeholder="例: ○○フェス" required maxlength="100">
@@ -55,21 +51,20 @@
             <input type="number" id="log-pulls" name="log-pulls" min="1" max="1000" step="1" value="10" required>
           </div>
           <div class="field">
-            <label for="log-crystals">使った結晶数:</label>
-            <input type="number" id="log-crystals" name="log-crystals" min="0" step="1" placeholder="任意">
+            <label for="log-char-name">キャラ名:</label>
+            <select id="log-char-name" name="log-char-name" required>
+              <option value="">選んでください</option>
+            </select>
           </div>
           <div class="field">
-            <label for="log-pu">PUが出た回数:</label>
-            <input type="number" id="log-pu" name="log-pu" min="0" max="1000" step="1" value="0">
-          </div>
-          <div class="field log-field-wide">
-            <label for="log-got">出た仲間:</label>
-            <input type="text" id="log-got" name="log-got" list="char-datalist" placeholder="例: L1 博麗霊夢, 霧雨魔理沙（複数いるときは , で区切る）" maxlength="500">
-            <datalist id="char-datalist"></datalist>
+            <label for="log-char-symbol">汎異記号:</label>
+            <select id="log-char-symbol" name="log-char-symbol" required disabled>
+              <option value="">キャラ名を先に選んでください</option>
+            </select>
           </div>
           <div class="field">
-            <label for="log-efuda5">絵札★5の枚数:</label>
-            <input type="number" id="log-efuda5" name="log-efuda5" min="0" max="1000" step="1" value="0">
+            <label>天井:</label>
+            <label class="skip-toggle"><input type="checkbox" id="log-ceiling" name="log-ceiling"> 天井した</label>
           </div>
           <div class="field log-field-wide">
             <label for="log-memo">メモ:</label>
@@ -94,7 +89,7 @@
       <div class="log-filter-row">
         <div class="field" style="justify-content: flex-start;">
           <label for="log-search">検索:</label>
-          <input type="text" id="log-search" placeholder="ガチャ名・出た仲間で絞る">
+          <input type="text" id="log-search" placeholder="ガチャ名・キャラ名・汎異記号で絞る">
         </div>
         <div class="field" style="justify-content: flex-start;">
           <label for="log-filter-crystal">結晶:</label>
@@ -106,26 +101,24 @@
             <option value="その他">その他</option>
           </select>
         </div>
-        <label class="skip-toggle"><input type="checkbox" id="log-filter-pu"> PUが出た記録だけ</label>
+        <label class="skip-toggle"><input type="checkbox" id="log-filter-ceiling"> 天井した記録だけ</label>
       </div>
       <div class="log-table-wrap">
         <table class="log-table">
           <thead>
             <tr>
-              <th>日付</th>
               <th>ガチャ名</th>
               <th>結晶</th>
               <th>回数</th>
-              <th>PU</th>
-              <th>出た仲間</th>
-              <th>★5</th>
-              <th>結晶使用</th>
+              <th>キャラ名</th>
+              <th>汎異記号</th>
+              <th>天井</th>
               <th>メモ</th>
               <th>操作</th>
             </tr>
           </thead>
           <tbody id="log-tbody">
-            <tr><td colspan="10" class="note">まだ記録がありません。</td></tr>
+            <tr><td colspan="8" class="note">まだ記録がありません。</td></tr>
           </tbody>
         </table>
       </div>
