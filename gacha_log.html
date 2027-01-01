@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ガチャ履歴ログ | mimimi-mimisの部屋</title>
+  <link rel="stylesheet" href="css/style.css?v=20270101-1">
+  <script src="javascript/gacha_log.js?v=20270101-1" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">mimimi-mimisの部屋</a>
+      <nav class="nav">
+        <a href="index.html">ホーム</a>
+        <a href="fast_checker.html">速力チェッカー</a>
+        <a href="gacha_simulator.html">ガチャシュミレーター</a>
+        <a href="gacha_log.html" aria-current="page">ガチャ履歴ログ</a>
+        <a href="tenho.html">天和ジェネレーター</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="app-wrapper">
+    <h1 class="page-title">ガチャ履歴ログ</h1>
+    <div class="description">
+      <p>ロスワのガチャを回した記録を残す表です。日付・ガチャ名・回数・出た仲間を入れて「追加」するだけです。</p>
+      <p>記録はこのブラウザの中だけに保存されます（localStorage）。機種を変えると引き継げないので、ときどき下の「JSONで保存」からバックアップを取ってください。</p>
+    </div>
+
+    <section class="panel">
+      <h2 id="form-title">記録を追加</h2>
+      <form id="log-form">
+        <div class="log-form-grid">
+          <div class="field">
+            <label for="log-date">日付:</label>
+            <input type="date" id="log-date" name="log-date" required>
+          </div>
+          <div class="field">
+            <label for="log-name">ガチャ名:</label>
+            <input type="text" id="log-name" name="log-name" placeholder="例: ○○フェス" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="log-crystal">結晶:</label>
+            <select id="log-crystal" name="log-crystal">
+              <option value="封結晶">封結晶</option>
+              <option value="神結晶">神結晶</option>
+              <option value="無料">無料</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="log-pulls">回数:</label>
+            <input type="number" id="log-pulls" name="log-pulls" min="1" max="1000" step="1" value="10" required>
+          </div>
+          <div class="field">
+            <label for="log-crystals">使った結晶数:</label>
+            <input type="number" id="log-crystals" name="log-crystals" min="0" step="1" placeholder="任意">
+          </div>
+          <div class="field">
+            <label for="log-pu">PUが出た回数:</label>
+            <input type="number" id="log-pu" name="log-pu" min="0" max="1000" step="1" value="0">
+          </div>
+          <div class="field log-field-wide">
+            <label for="log-got">出た仲間:</label>
+            <input type="text" id="log-got" name="log-got" placeholder="例: 博麗霊夢, 霧雨魔理沙（複数いるときは , で区切る）" maxlength="500">
+          </div>
+          <div class="field">
+            <label for="log-efuda5">絵札★5の枚数:</label>
+            <input type="number" id="log-efuda5" name="log-efuda5" min="0" max="1000" step="1" value="0">
+          </div>
+          <div class="field log-field-wide">
+            <label for="log-memo">メモ:</label>
+            <input type="text" id="log-memo" name="log-memo" placeholder="例: 天井まであと○○連" maxlength="500">
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top: 20px;">
+          <button type="submit" id="log-submit" class="generate-btn">追加する</button>
+          <button type="button" id="log-cancel-edit" class="stop-btn" style="display: none;">編集をやめる</button>
+        </div>
+        <p id="log-message" class="note" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>合計</h2>
+      <p id="log-stats" class="note">まだ記録がありません。</p>
+    </section>
+
+    <section class="panel">
+      <h2>記録一覧</h2>
+      <div class="log-filter-row">
+        <div class="field" style="justify-content: flex-start;">
+          <label for="log-search">検索:</label>
+          <input type="text" id="log-search" placeholder="ガチャ名・出た仲間で絞る">
+        </div>
+        <div class="field" style="justify-content: flex-start;">
+          <label for="log-filter-crystal">結晶:</label>
+          <select id="log-filter-crystal">
+            <option value="">すべて</option>
+            <option value="封結晶">封結晶</option>
+            <option value="神結晶">神結晶</option>
+            <option value="無料">無料</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+        <label class="skip-toggle"><input type="checkbox" id="log-filter-pu"> PUが出た記録だけ</label>
+      </div>
+      <div class="log-table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>ガチャ名</th>
+              <th>結晶</th>
+              <th>回数</th>
+              <th>PU</th>
+              <th>出た仲間</th>
+              <th>★5</th>
+              <th>結晶使用</th>
+              <th>メモ</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="log-tbody">
+            <tr><td colspan="10" class="note">まだ記録がありません。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="log-export-json" class="generate-btn">JSONで保存</button>
+        <button type="button" id="log-export-csv" class="generate-btn">CSVで保存</button>
+        <label class="stop-btn" for="log-import-file" style="cursor: pointer;">JSONを読み込む</label>
+        <input type="file" id="log-import-file" accept=".json,application/json" style="display: none;">
+        <button type="button" id="log-clear-all" class="stop-btn">全部消す</button>
+      </div>
+      <p class="note">CSVはExcelで開けます。JSONを読み込むと、今の記録は読み込んだ内容に置き換わります。読み込む前にJSONで保存しておくと安心です。</p>
+    </section>
+
+    <p class="home_button"><a href="index.html">ホームに戻る</a></p>
+  </div>
+
+  <footer class="site-footer">©2026 | site by mimimi-mimis</footer>
+</body>
+</html>

@@ -626,3 +626,110 @@ hr {
   background: #eef2fd;
   color: var(--brand-dark);
 }
+
+/* ---------- ガチャ履歴ログ ---------- */
+.log-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 620px) {
+  .log-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.log-field-wide {
+  grid-column: 1 / -1;
+}
+
+.log-form-grid input[type="text"],
+.log-form-grid input[type="date"] {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.log-form-grid input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(54, 78, 150, 0.18);
+}
+
+.log-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.log-filter-row input[type="text"] {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  width: 220px;
+  max-width: 100%;
+}
+
+.log-table-wrap {
+  overflow-x: auto;
+}
+
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 760px;
+}
+
+.log-table th,
+.log-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.log-table th {
+  color: var(--brand-dark);
+  white-space: nowrap;
+}
+
+.log-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.log-actions {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.log-actions button {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #fff;
+  color: var(--brand);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.log-actions button:hover {
+  border-color: var(--brand);
+}
