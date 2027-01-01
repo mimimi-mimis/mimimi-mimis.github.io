@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ガチャ履歴ログ | mimimi-mimisの部屋</title>
-  <link rel="stylesheet" href="css/style.css?v=20270101-1">
-  <script src="javascript/gacha_log.js?v=20270101-1" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20270102-1">
+  <script src="javascript/lostword_characters.js?v=20270102-1" defer></script>
+  <script src="javascript/gacha_log.js?v=20270102-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -63,7 +64,8 @@
           </div>
           <div class="field log-field-wide">
             <label for="log-got">出た仲間:</label>
-            <input type="text" id="log-got" name="log-got" placeholder="例: 博麗霊夢, 霧雨魔理沙（複数いるときは , で区切る）" maxlength="500">
+            <input type="text" id="log-got" name="log-got" list="char-datalist" placeholder="例: L1 博麗霊夢, 霧雨魔理沙（複数いるときは , で区切る）" maxlength="500">
+            <datalist id="char-datalist"></datalist>
           </div>
           <div class="field">
             <label for="log-efuda5">絵札★5の枚数:</label>
@@ -135,6 +137,62 @@
         <button type="button" id="log-clear-all" class="stop-btn">全部消す</button>
       </div>
       <p class="note">CSVはExcelで開けます。JSONを読み込むと、今の記録は読み込んだ内容に置き換わります。読み込む前にJSONで保存しておくと安心です。</p>
+    </section>
+
+    <section class="panel">
+      <h2>キャラごとの合計ガチャ回数</h2>
+      <p class="note">2027-01-01時点の実装キャラ 496件。汎異記号・キャラ名・二つ名で探して、そのキャラに合計何連回したかを入れてください。数字を入れると自動で保存されます。</p>
+      <p id="char-stats" class="note">まだ回数を入れたキャラがありません。</p>
+      <div class="log-filter-row">
+        <div class="field" style="justify-content: flex-start;">
+          <label for="char-search">検索:</label>
+          <input type="text" id="char-search" placeholder="汎異記号・キャラ名・二つ名で絞る">
+        </div>
+        <div class="field" style="justify-content: flex-start;">
+          <label for="char-filter-type">種別:</label>
+          <select id="char-filter-type">
+            <option value="">すべて</option>
+            <option value="恒常">恒常</option>
+            <option value="フェス限定">フェス限定</option>
+            <option value="超フェス限定">超フェス限定</option>
+            <option value="レリック限定">レリック限定</option>
+            <option value="エピック限定">エピック限定</option>
+            <option value="EXフェス限定">EXフェス限定</option>
+            <option value="PHフェス限定">PHフェス限定</option>
+            <option value="白フェス限定">白フェス限定</option>
+            <option value="ジェニック限定">ジェニック限定</option>
+            <option value="黒フェス限定">黒フェス限定</option>
+            <option value="ゆっくり">ゆっくり</option>
+            <option value="文の特ダネ帖限定">文の特ダネ帖限定</option>
+          </select>
+        </div>
+        <label class="skip-toggle"><input type="checkbox" id="char-filter-filled"> 回数を入れたキャラだけ</label>
+      </div>
+      <div class="log-table-wrap">
+        <table class="log-table char-table">
+          <thead>
+            <tr>
+              <th>汎異記号</th>
+              <th>キャラ名</th>
+              <th>二つ名</th>
+              <th>種別</th>
+              <th>合計何連</th>
+            </tr>
+          </thead>
+          <tbody id="char-tbody">
+            <tr><td colspan="5" class="note">読み込み中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="char-export-json" class="generate-btn">回数をJSONで保存</button>
+        <button type="button" id="char-export-csv" class="generate-btn">回数をCSVで保存</button>
+        <label class="stop-btn" for="char-import-file" style="cursor: pointer;">回数をJSONで読み込む</label>
+        <input type="file" id="char-import-file" accept=".json,application/json" style="display: none;">
+        <button type="button" id="char-clear-all" class="stop-btn">回数を全部消す</button>
+      </div>
+      <p id="char-message" class="note" role="status" aria-live="polite"></p>
+      <p class="note">出典: wikiwiki「キャラ一覧」「汎異記号(世界群)」、pixiv百科事典「東方LW・実装キャラクター一覧」（2027-01-01時点）。恒常キャラ129件の L1 は「基本となるキャラクターはL1出身」という総括記述による割り当てで、1件ごとの直接確認ではありません。新キャラが増えたら一覧も更新が必要です。</p>
     </section>
 
     <p class="home_button"><a href="index.html">ホームに戻る</a></p>

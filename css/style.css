@@ -733,3 +733,27 @@ hr {
 .log-actions button:hover {
   border-color: var(--brand);
 }
+
+/* ---------- キャラごとの合計ガチャ回数 ---------- */
+.char-table {
+  min-width: 640px;
+}
+
+.char-pulls-input {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 10px;
+  width: 110px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.char-pulls-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(54, 78, 150, 0.18);
+}
