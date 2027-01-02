@@ -757,3 +757,54 @@ hr {
   border-color: var(--brand);
   box-shadow: 0 0 0 3px rgba(54, 78, 150, 0.18);
 }
+
+/* ---------- ガチャ履歴ログ: フォームの修正 (2027-01-02) ---------- */
+/* .field は横並び(space-between)だと、幅100%の入力欄がラベルを押し出して
+   隣の列のラベル(「結晶:」など)を隠してしまう。ログフォームでは縦積みにする。 */
+.log-form-grid .field {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.log-form-grid .field label {
+  white-space: normal;
+}
+
+.log-form-grid select,
+.log-form-grid input[type="number"] {
+  width: 100%;
+  min-width: 0;
+}
+
+.log-form-grid .skip-toggle {
+  align-self: flex-start;
+}
+
+/* 固定ヘッダーに隠れないよう、スクロール先に余白を取る */
+html {
+  scroll-padding-top: 76px;
+}
+
+.panel {
+  scroll-margin-top: 76px;
+}
+
+/* 検索欄: プレースホルダが切れないよう伸縮させる */
+.log-filter-row input[type="text"] {
+  flex: 1 1 240px;
+  width: auto;
+  min-width: 0;
+}
+
+/* キャラ表: 記号・種別は折り返さず、名前・二つ名は単語の途中で切らない */
+.char-table td:nth-child(1),
+.char-table td:nth-child(4) {
+  white-space: nowrap;
+}
+
+.char-table td:nth-child(2),
+.char-table td:nth-child(3) {
+  word-break: keep-all;
+}
