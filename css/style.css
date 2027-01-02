@@ -791,12 +791,19 @@ html {
   scroll-margin-top: 76px;
 }
 
-/* 検索欄: プレースホルダが切れないよう固定幅を広げる
-   (flex-basis だけだと .field の幅計算に引かれて末尾が切れたため) */
+/* 検索欄: プレースホルダが切れないよう、入力欄を .field いっぱいに伸ばす。
+   幅の固定値 (220px / 280px) では .field の幅計算に引かれて末尾が切れたため、
+   .field 自体を行いっぱいに伸ばし、入力欄は残り幅を全部使う形にする。 */
+.log-filter-row .field {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
 .log-filter-row input[type="text"] {
-  flex: 0 0 auto;
-  width: 280px;
-  max-width: 100%;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
 }
 
 /* キャラ表: 記号・種別は折り返さず、名前・二つ名は単語の途中で切らない */
